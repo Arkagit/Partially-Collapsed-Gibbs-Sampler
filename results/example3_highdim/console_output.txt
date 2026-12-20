@@ -1,0 +1,51 @@
+Example 3: p > n -- 2026-12-20 06:33:16 
+
+n = 40, k = 100, rank(X) = 40
+
+
+p = 0.5   (PCG 4s, KK 4s)
+  ESS over 100 coefficients (of 9000 draws): PCG min/median 7854/8831 ; KK min/median 7624/8970
+  max |PCG mean - KK mean| over coefficients: 0.104  (posterior sd median 2.33)
+  Null-space check (exact prior sd = 3.000): PCG sd 3.000, KK sd 2.998; KS to N(0,tau2): PCG 0.003, KK 0.006
+
+p = 0.9   (PCG 4s, KK 4s)
+  ESS over 100 coefficients (of 9000 draws): PCG min/median 3130/8424 ; KK min/median 2329/8294
+  max |PCG mean - KK mean| over coefficients: 0.102  (posterior sd median 2.33)
+  Null-space check (exact prior sd = 3.000): PCG sd 2.997, KK sd 3.000; KS to N(0,tau2): PCG 0.004, KK 0.007
+
+--- First eight coefficients (truth is for the median; for p=0.9 only the intercept shifts) ---
+ tau      coef truth_beta_p0 PCG_mean KK_mean PCG_sd ESS_PCG ESS_KK
+ 0.5 Intercept           0.0 -0.08932 -0.0984   2.13    8661   8797
+ 0.5        x1           3.0  1.35769  1.3611   2.31    8598   9000
+ 0.5        x2           1.5  1.15767  1.1518   2.24    9000   9000
+ 0.5        x3           0.0  0.17301  0.1492   2.50    9000   8877
+ 0.5        x4           0.0  0.30891  0.3217   2.19    8884   8901
+ 0.5        x5           2.0  0.56400  0.5387   2.44    8823   8503
+ 0.5        x6           0.0  0.22397  0.2122   2.43    8224   9000
+ 0.5        x7           0.0 -0.00346  0.0405   2.55    9000   8737
+ 0.9 Intercept           0.0  1.27999  1.3422   2.22    3130   2329
+ 0.9        x1           3.0  1.16634  1.1526   2.33    8391   8166
+ 0.9        x2           1.5  1.38658  1.3913   2.28    7300   8393
+ 0.9        x3           0.0 -0.02291 -0.0524   2.49    8256   9000
+ 0.9        x4           0.0  0.30943  0.3284   2.21    8801   8981
+ 0.9        x5           2.0  0.70983  0.7292   2.47    8432   8476
+ 0.9        x6           0.0  0.23764  0.2100   2.44    8673   8618
+ 0.9        x7           0.0  0.01008  0.0520   2.56    7708   8703
+
+Split R-hat over all 100 coefficients, 4 chains started at radii {0,1e2,1e4,1e6}, NO burn-in:
+  PCG: median 1.0000, max 1.0007   |   KK: median 0.9999, max 1.0016
+
+--- KS distance, coefficient of x1, p=0.5, M=300 chains, noise level 0.080 ---
+PCG (iterations 1,5,10,20,30,40):
+                 1     5    10    20    30    40
+radius=0     0.057 0.046 0.030 0.041 0.042 0.033
+radius=100   0.221 0.054 0.023 0.048 0.084 0.035
+radius=10000 0.252 0.066 0.070 0.061 0.061 0.049
+KK:
+                 1     5    10    20    30    40
+radius=0     0.033 0.051 0.054 0.050 0.041 0.053
+radius=100   0.193 0.155 0.042 0.050 0.053 0.039
+radius=10000 0.232 0.182 0.092 0.056 0.058 0.027
+Envelope decay factor per iteration (max over radii):  PCG NA   KK 0.952 
+
+All outputs written to /mnt/user-data/outputs/pcg_bqr/results/example3_highdim 
