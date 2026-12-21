@@ -87,7 +87,7 @@ save_plot(out, "fig_ks_decay", quote({
   for (nm in c("PCG", "KK")) { K <- if (nm == "PCG") ksP else ksK
     matplot(1:J, t(K), type = "b", pch = 16, lty = 1, col = rc, log = "y", ylim = c(0.02, 1), xlab = "iteration j",
             ylab = "KS distance to stationarity", main = nm); abline(h = crit, lty = 3)
-    if (nm == "PCG") legend("topright", paste0("r0 = ", rad), col = rc, lty = 1, pch = 16, bty = "n", cex = .8) }
+    legend("topright", paste0("r0 = ", rad), col = rc, lty = 1, pch = 16, bty = "n", cex = .8) }   # legend on both panels
 }), 9, 3.8)
 save_plot(out, "fig_ess", quote({
   par(mar = c(4, 4, 1, 1)); r <- res[["0.5"]]
